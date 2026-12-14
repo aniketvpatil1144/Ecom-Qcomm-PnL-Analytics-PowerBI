@@ -1,0 +1,25 @@
+SKU,Product,Category,SubCategory,PackSize,MRP,UnitCOGS,GSTRate,LaunchDate
+SKU01,Protein Bar Choco Fudge (6),Snacks,Protein bars,6 x 60 g,349,133,0.18,2023-06-01
+SKU02,Protein Bar Peanut Crunch (6),Snacks,Protein bars,6 x 60 g,349,133,0.18,2023-06-01
+SKU03,Trail Mix Berry Blast,Snacks,Nuts & seeds,200 g,249,112,0.12,2023-06-01
+SKU04,Roasted Makhana Peri-Peri,Snacks,Healthy namkeen,90 g,149,54,0.12,2023-06-01
+SKU05,Baked Ragi Chips,Snacks,Healthy namkeen,90 g,99,40,0.12,2023-06-01
+SKU06,Dark Chocolate 70%,Snacks,Chocolate,100 g,175,74,0.18,2023-06-01
+SKU07,Cold Coffee Can (4),Beverages,Ready to drink,4 x 200 ml,240,106,0.18,2023-06-01
+SKU08,Tender Coconut Water,Beverages,Ready to drink,1 L,120,62,0.12,2023-06-01
+SKU09,Electrolyte Drink (6),Beverages,Hydration,6 x 250 ml,299,123,0.12,2023-06-01
+SKU10,Green Tea Classic,Beverages,Tea,50 bags,275,91,0.05,2023-06-01
+SKU11,Kombucha Ginger Lemon (4),Beverages,Ready to drink,4 x 250 ml,360,169,0.12,2025-01-15
+SKU12,Rolled Oats,Breakfast,Oats,1 kg,199,96,0.05,2023-06-01
+SKU13,Granola Berry Nut,Breakfast,Granola & muesli,450 g,379,159,0.12,2023-06-01
+SKU14,Muesli No Added Sugar,Breakfast,Granola & muesli,750 g,425,183,0.12,2023-06-01
+SKU15,Instant Poha Cups (6),Breakfast,Ready to eat,6 x 80 g,270,124,0.12,2023-06-01
+SKU16,Peanut Butter Crunchy,Spreads,Nut butters,1 kg,449,198,0.12,2023-06-01
+SKU17,Peanut Butter Creamy,Spreads,Nut butters,500 g,299,135,0.12,2023-06-01
+SKU18,Almond Butter Unsweetened,Spreads,Nut butters,200 g,399,200,0.12,2023-06-01
+SKU19,Raw Forest Honey,Spreads,Honey,500 g,329,132,0.05,2023-06-01
+SKU20,Whey Protein Chocolate,Health & Nutrition,Protein powder,1 kg,2199,1012,0.18,2023-06-01
+SKU21,Plant Protein Vanilla,Health & Nutrition,Protein powder,500 g,1299,585,0.18,2025-01-15
+SKU22,Multivitamin Gummies,Health & Nutrition,Supplements,30 gummies,599,180,0.18,2025-01-15
+SKU23,Apple Cider Vinegar,Health & Nutrition,Wellness,500 ml,399,136,0.12,2023-06-01
+SKU24,Chia Seeds,Health & Nutrition,Seeds,250 g,199,74,0.05,2023-06-01

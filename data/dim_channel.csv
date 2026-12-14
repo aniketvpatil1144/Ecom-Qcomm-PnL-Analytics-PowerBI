@@ -1,0 +1,7 @@
+ChannelKey,Channel,ChannelType,CommissionPct,LogisticsPerUnit,ManagerName,ManagerEmail,SortOrder,ColorHex
+AMZ,Amazon,Marketplace,0.12,22,Rohan Mehta,rohan.mehta@brand.example,1,#4DA3FF
+FLK,Flipkart,Marketplace,0.13,25,Rohan Mehta,rohan.mehta@brand.example,2,#FFB547
+BLK,Blinkit,Quick-commerce,0.21,7,Sneha Iyer,sneha.iyer@brand.example,3,#3DD68C
+ZPT,Zepto,Quick-commerce,0.23,8,Sneha Iyer,sneha.iyer@brand.example,4,#B48CFF
+SWG,Swiggy Instamart,Quick-commerce,0.2,7,Sneha Iyer,sneha.iyer@brand.example,5,#FF7AA8
+D2C,Brand Website,D2C,0.022,35,Kabir Shah,kabir.shah@brand.example,6,#3FD0E0

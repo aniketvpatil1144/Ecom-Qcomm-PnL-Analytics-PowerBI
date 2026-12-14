@@ -1,0 +1,3663 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "discourageImplicitMeasures": true,
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "isKey": true,
+            "formatString": "dd-mmm-yyyy"
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthNo",
+            "dataType": "int64",
+            "sourceColumn": "MonthNo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "MonthName",
+            "dataType": "string",
+            "sourceColumn": "MonthName",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthNo"
+          },
+          {
+            "name": "MonthShort",
+            "dataType": "string",
+            "sourceColumn": "MonthShort",
+            "summarizeBy": "none",
+            "sortByColumn": "FYMonthNo"
+          },
+          {
+            "name": "MonthYear",
+            "dataType": "string",
+            "sourceColumn": "MonthYear",
+            "summarizeBy": "none",
+            "sortByColumn": "MonthKey"
+          },
+          {
+            "name": "MonthKey",
+            "dataType": "int64",
+            "sourceColumn": "MonthKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "MonthStart",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthStart",
+            "summarizeBy": "none",
+            "formatString": "mmm-yy"
+          },
+          {
+            "name": "FY",
+            "dataType": "string",
+            "sourceColumn": "FY",
+            "summarizeBy": "none",
+            "sortByColumn": "FYNo"
+          },
+          {
+            "name": "FYNo",
+            "dataType": "int64",
+            "sourceColumn": "FYNo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "FYMonthNo",
+            "dataType": "int64",
+            "sourceColumn": "FYMonthNo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "FYQuarter",
+            "dataType": "string",
+            "sourceColumn": "FYQuarter",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WeekStart",
+            "dataType": "dateTime",
+            "sourceColumn": "WeekStart",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yy"
+          },
+          {
+            "name": "DayName",
+            "dataType": "string",
+            "sourceColumn": "DayName",
+            "summarizeBy": "none",
+            "sortByColumn": "DayOfWeekNo"
+          },
+          {
+            "name": "DayOfWeekNo",
+            "dataType": "int64",
+            "sourceColumn": "DayOfWeekNo",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "IsWeekend",
+            "dataType": "string",
+            "sourceColumn": "IsWeekend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsActual",
+            "dataType": "string",
+            "sourceColumn": "IsActual",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Event",
+            "dataType": "string",
+            "sourceColumn": "Event",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"dim_date.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"Date\", type date}, {\"Year\", Int64.Type}, {\"MonthNo\", Int64.Type}, {\"MonthName\", type text}, {\"MonthShort\", type text}, {\"MonthYear\", type text}, {\"MonthKey\", Int64.Type}, {\"MonthStart\", type date}, {\"FY\", type text}, {\"FYNo\", Int64.Type}, {\"FYMonthNo\", Int64.Type}, {\"FYQuarter\", type text}, {\"WeekStart\", type date}, {\"DayName\", type text}, {\"DayOfWeekNo\", Int64.Type}, {\"IsWeekend\", type text}, {\"IsActual\", type text}, {\"Event\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time",
+        "description": "Calendar 31 Mar 2025 - 31 Mar 2027 with Indian financial year (Apr-Mar) and sale events."
+      },
+      {
+        "name": "dim_product",
+        "columns": [
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Product",
+            "dataType": "string",
+            "sourceColumn": "Product",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SubCategory",
+            "dataType": "string",
+            "sourceColumn": "SubCategory",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "PackSize",
+            "dataType": "string",
+            "sourceColumn": "PackSize",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MRP",
+            "dataType": "int64",
+            "sourceColumn": "MRP",
+            "summarizeBy": "none",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "UnitCOGS",
+            "dataType": "int64",
+            "sourceColumn": "UnitCOGS",
+            "summarizeBy": "none",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GSTRate",
+            "dataType": "double",
+            "sourceColumn": "GSTRate",
+            "summarizeBy": "none",
+            "formatString": "0%"
+          },
+          {
+            "name": "LaunchDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LaunchDate",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"dim_product.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"SKU\", type text}, {\"Product\", type text}, {\"Category\", type text}, {\"SubCategory\", type text}, {\"PackSize\", type text}, {\"MRP\", Int64.Type}, {\"UnitCOGS\", Int64.Type}, {\"GSTRate\", type number}, {\"LaunchDate\", type date}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_channel",
+        "columns": [
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Channel",
+            "dataType": "string",
+            "sourceColumn": "Channel",
+            "summarizeBy": "none",
+            "sortByColumn": "SortOrder"
+          },
+          {
+            "name": "ChannelType",
+            "dataType": "string",
+            "sourceColumn": "ChannelType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "CommissionPct",
+            "dataType": "double",
+            "sourceColumn": "CommissionPct",
+            "summarizeBy": "none",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "LogisticsPerUnit",
+            "dataType": "int64",
+            "sourceColumn": "LogisticsPerUnit",
+            "summarizeBy": "none",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "ManagerName",
+            "dataType": "string",
+            "sourceColumn": "ManagerName",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ManagerEmail",
+            "dataType": "string",
+            "sourceColumn": "ManagerEmail",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SortOrder",
+            "dataType": "int64",
+            "sourceColumn": "SortOrder",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ColorHex",
+            "dataType": "string",
+            "sourceColumn": "ColorHex",
+            "summarizeBy": "none",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_channel",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"dim_channel.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"ChannelKey\", type text}, {\"Channel\", type text}, {\"ChannelType\", type text}, {\"CommissionPct\", type number}, {\"LogisticsPerUnit\", Int64.Type}, {\"ManagerName\", type text}, {\"ManagerEmail\", type text}, {\"SortOrder\", Int64.Type}, {\"ColorHex\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_city",
+        "columns": [
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "dataCategory": "City"
+          },
+          {
+            "name": "State",
+            "dataType": "string",
+            "sourceColumn": "State",
+            "summarizeBy": "none",
+            "dataCategory": "StateOrProvince"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tier",
+            "dataType": "string",
+            "sourceColumn": "Tier",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Latitude",
+            "dataType": "double",
+            "sourceColumn": "Latitude",
+            "summarizeBy": "none",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "Longitude",
+            "dataType": "double",
+            "sourceColumn": "Longitude",
+            "summarizeBy": "none",
+            "dataCategory": "Longitude"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_city",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"dim_city.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"City\", type text}, {\"State\", type text}, {\"Region\", type text}, {\"Tier\", type text}, {\"Latitude\", type number}, {\"Longitude\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_customer",
+        "columns": [
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AcquisitionSource",
+            "dataType": "string",
+            "sourceColumn": "AcquisitionSource",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "FirstOrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "FirstOrderDate",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yyyy"
+          },
+          {
+            "name": "CohortMonth",
+            "dataType": "dateTime",
+            "sourceColumn": "CohortMonth",
+            "summarizeBy": "none",
+            "formatString": "mmm-yy"
+          },
+          {
+            "name": "LastOrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "LastOrderDate",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yyyy"
+          },
+          {
+            "name": "Orders",
+            "dataType": "int64",
+            "sourceColumn": "Orders",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LifetimeGMV",
+            "dataType": "int64",
+            "sourceColumn": "LifetimeGMV",
+            "summarizeBy": "none",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "RecencyDays",
+            "dataType": "int64",
+            "sourceColumn": "RecencyDays",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "R",
+            "dataType": "int64",
+            "sourceColumn": "R",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "F",
+            "dataType": "int64",
+            "sourceColumn": "F",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M",
+            "dataType": "int64",
+            "sourceColumn": "M",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RFMSegment",
+            "dataType": "string",
+            "sourceColumn": "RFMSegment",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"dim_customer.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"CustomerID\", type text}, {\"City\", type text}, {\"AcquisitionSource\", type text}, {\"FirstOrderDate\", type date}, {\"CohortMonth\", type date}, {\"LastOrderDate\", type date}, {\"Orders\", Int64.Type}, {\"LifetimeGMV\", Int64.Type}, {\"RecencyDays\", Int64.Type}, {\"R\", Int64.Type}, {\"F\", Int64.Type}, {\"M\", Int64.Type}, {\"RFMSegment\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_sales",
+        "columns": [
+          {
+            "name": "Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Date",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Orders",
+            "dataType": "int64",
+            "sourceColumn": "Orders",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GMV",
+            "dataType": "int64",
+            "sourceColumn": "GMV",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount",
+            "dataType": "int64",
+            "sourceColumn": "Discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GST",
+            "dataType": "int64",
+            "sourceColumn": "GST",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Commission",
+            "dataType": "int64",
+            "sourceColumn": "Commission",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Logistics",
+            "dataType": "int64",
+            "sourceColumn": "Logistics",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "COGS",
+            "dataType": "int64",
+            "sourceColumn": "COGS",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_sales_2025H1.csv\", \"fact_sales_2025H2.csv\", \"fact_sales_2026H1.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"Date\", type date}, {\"ChannelKey\", type text}, {\"City\", type text}, {\"SKU\", type text}, {\"Units\", Int64.Type}, {\"Orders\", Int64.Type}, {\"GMV\", Int64.Type}, {\"Discount\", Int64.Type}, {\"GST\", Int64.Type}, {\"Commission\", Int64.Type}, {\"Logistics\", Int64.Type}, {\"COGS\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Daily sales by channel, city and SKU. Amounts in rupees. GMV = what customers paid incl. GST."
+      },
+      {
+        "name": "fact_d2c_orders",
+        "columns": [
+          {
+            "name": "OrderID",
+            "dataType": "string",
+            "sourceColumn": "OrderID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDate",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "string",
+            "sourceColumn": "CustomerID",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Units",
+            "dataType": "int64",
+            "sourceColumn": "Units",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "GMV",
+            "dataType": "int64",
+            "sourceColumn": "GMV",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Discount",
+            "dataType": "int64",
+            "sourceColumn": "Discount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "IsFirstOrder",
+            "dataType": "int64",
+            "sourceColumn": "IsFirstOrder",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MonthsSinceFirst",
+            "dataType": "int64",
+            "sourceColumn": "MonthsSinceFirst",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_d2c_orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_d2c_orders.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"OrderID\", type text}, {\"OrderDate\", type date}, {\"CustomerID\", type text}, {\"ChannelKey\", type text}, {\"City\", type text}, {\"SKU\", type text}, {\"Units\", Int64.Type}, {\"GMV\", Int64.Type}, {\"Discount\", Int64.Type}, {\"IsFirstOrder\", Int64.Type}, {\"MonthsSinceFirst\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Brand website order lines with customer IDs (for cohorts and RFM)."
+      },
+      {
+        "name": "fact_ad_spend",
+        "columns": [
+          {
+            "name": "WeekStart",
+            "dataType": "dateTime",
+            "sourceColumn": "WeekStart",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "CampaignType",
+            "dataType": "string",
+            "sourceColumn": "CampaignType",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Spend",
+            "dataType": "int64",
+            "sourceColumn": "Spend",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Impressions",
+            "dataType": "int64",
+            "sourceColumn": "Impressions",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Clicks",
+            "dataType": "int64",
+            "sourceColumn": "Clicks",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AttributedSales",
+            "dataType": "int64",
+            "sourceColumn": "AttributedSales",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "AttributedOrders",
+            "dataType": "int64",
+            "sourceColumn": "AttributedOrders",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_ad_spend",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_ad_spend.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"WeekStart\", type date}, {\"ChannelKey\", type text}, {\"SKU\", type text}, {\"CampaignType\", type text}, {\"Spend\", Int64.Type}, {\"Impressions\", Int64.Type}, {\"Clicks\", Int64.Type}, {\"AttributedSales\", Int64.Type}, {\"AttributedOrders\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Weekly ad spend and platform-attributed sales by channel, SKU and campaign type."
+      },
+      {
+        "name": "fact_qcomm_inventory",
+        "columns": [
+          {
+            "name": "WeekStart",
+            "dataType": "dateTime",
+            "sourceColumn": "WeekStart",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "DarkStoresListed",
+            "dataType": "int64",
+            "sourceColumn": "DarkStoresListed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "DarkStoresInStock",
+            "dataType": "int64",
+            "sourceColumn": "DarkStoresInStock",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "StockUnits",
+            "dataType": "int64",
+            "sourceColumn": "StockUnits",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_qcomm_inventory",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_qcomm_inventory.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"WeekStart\", type date}, {\"ChannelKey\", type text}, {\"City\", type text}, {\"SKU\", type text}, {\"DarkStoresListed\", Int64.Type}, {\"DarkStoresInStock\", Int64.Type}, {\"StockUnits\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Weekly quick-commerce dark-store availability and stock."
+      },
+      {
+        "name": "fact_returns",
+        "columns": [
+          {
+            "name": "WeekStart",
+            "dataType": "dateTime",
+            "sourceColumn": "WeekStart",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "City",
+            "dataType": "string",
+            "sourceColumn": "City",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Reason",
+            "dataType": "string",
+            "sourceColumn": "Reason",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReturnedUnits",
+            "dataType": "int64",
+            "sourceColumn": "ReturnedUnits",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReturnValue",
+            "dataType": "int64",
+            "sourceColumn": "ReturnValue",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReverseLogistics",
+            "dataType": "int64",
+            "sourceColumn": "ReverseLogistics",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_returns",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_returns.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"WeekStart\", type date}, {\"ChannelKey\", type text}, {\"City\", type text}, {\"SKU\", type text}, {\"Reason\", type text}, {\"ReturnedUnits\", Int64.Type}, {\"ReturnValue\", Int64.Type}, {\"ReverseLogistics\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Weekly returns by reason. ReturnValue is net of GST."
+      },
+      {
+        "name": "fact_ratings",
+        "columns": [
+          {
+            "name": "WeekStart",
+            "dataType": "dateTime",
+            "sourceColumn": "WeekStart",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "RatingCount",
+            "dataType": "int64",
+            "sourceColumn": "RatingCount",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "RatingPoints",
+            "dataType": "int64",
+            "sourceColumn": "RatingPoints",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "LowRatings",
+            "dataType": "int64",
+            "sourceColumn": "LowRatings",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_ratings",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_ratings.csv\"}, Load)),",
+                "    Typed = Table.TransformColumnTypes(Combined, {{\"WeekStart\", type date}, {\"ChannelKey\", type text}, {\"SKU\", type text}, {\"RatingCount\", Int64.Type}, {\"RatingPoints\", Int64.Type}, {\"LowRatings\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Weekly ratings on Amazon, Flipkart and the brand website."
+      },
+      {
+        "name": "fact_targets",
+        "columns": [
+          {
+            "name": "MonthStart",
+            "dataType": "dateTime",
+            "sourceColumn": "MonthStart",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "ChannelKey",
+            "dataType": "string",
+            "sourceColumn": "ChannelKey",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "TargetGMV",
+            "dataType": "double",
+            "sourceColumn": "TargetGMV",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ForecastGMV",
+            "dataType": "double",
+            "sourceColumn": "ForecastGMV",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_targets",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_targets.csv\"}, Load)),",
+                "    Blanks = Table.ReplaceValue(Combined, \"\", null, Replacer.ReplaceValue, {\"ForecastGMV\"}),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"MonthStart\", type date}, {\"ChannelKey\", type text}, {\"TargetGMV\", type number}, {\"ForecastGMV\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Monthly GMV target per channel, plus latest forecast for Dec 2026 - Mar 2027."
+      },
+      {
+        "name": "fact_purchase_orders",
+        "columns": [
+          {
+            "name": "PO_ID",
+            "dataType": "string",
+            "sourceColumn": "PO_ID",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SKU",
+            "dataType": "string",
+            "sourceColumn": "SKU",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Supplier",
+            "dataType": "string",
+            "sourceColumn": "Supplier",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "WarehouseCity",
+            "dataType": "string",
+            "sourceColumn": "WarehouseCity",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "OrderDate",
+            "dataType": "dateTime",
+            "sourceColumn": "OrderDate",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yyyy"
+          },
+          {
+            "name": "ExpectedDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ExpectedDate",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yyyy"
+          },
+          {
+            "name": "ReceivedDate",
+            "dataType": "dateTime",
+            "sourceColumn": "ReceivedDate",
+            "summarizeBy": "none",
+            "formatString": "dd-mmm-yyyy"
+          },
+          {
+            "name": "QtyOrdered",
+            "dataType": "int64",
+            "sourceColumn": "QtyOrdered",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "QtyReceived",
+            "dataType": "int64",
+            "sourceColumn": "QtyReceived",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "UnitCost",
+            "dataType": "int64",
+            "sourceColumn": "UnitCost",
+            "summarizeBy": "none",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Status",
+            "dataType": "string",
+            "sourceColumn": "Status",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_purchase_orders",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Load = (f as text) => Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & f), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),",
+                "    Combined = Table.Combine(List.Transform({\"fact_purchase_orders.csv\"}, Load)),",
+                "    Blanks = Table.ReplaceValue(Combined, \"\", null, Replacer.ReplaceValue, {\"ReceivedDate\"}),",
+                "    Typed = Table.TransformColumnTypes(Blanks, {{\"PO_ID\", type text}, {\"SKU\", type text}, {\"Supplier\", type text}, {\"WarehouseCity\", type text}, {\"OrderDate\", type date}, {\"ExpectedDate\", type date}, {\"ReceivedDate\", type date}, {\"QtyOrdered\", Int64.Type}, {\"QtyReceived\", Int64.Type}, {\"UnitCost\", Int64.Type}, {\"Status\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "description": "Purchase orders to co-manufacturers, by warehouse city."
+      },
+      {
+        "name": "_Measures",
+        "description": "All report measures, grouped in folders.",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Dummy",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Dummy]"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "ROW ( \"Dummy\", 0 )"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "GMV",
+            "expression": "SUM ( fact_sales[GMV] )",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0",
+            "description": "Gross merchandise value: what customers paid, incl. GST, after discounts."
+          },
+          {
+            "name": "Units",
+            "expression": "SUM ( fact_sales[Units] )",
+            "displayFolder": "1 Sales",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Orders",
+            "expression": "SUM ( fact_sales[Orders] )",
+            "displayFolder": "1 Sales",
+            "formatString": "#,0",
+            "description": "Orders containing the SKU (an order with two SKUs counts twice)."
+          },
+          {
+            "name": "Discounts",
+            "expression": "SUM ( fact_sales[Discount] )",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "MRP Value",
+            "expression": "[GMV] + [Discounts]",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0",
+            "description": "Units x MRP before any discount."
+          },
+          {
+            "name": "Discount %",
+            "expression": "DIVIDE ( [Discounts], [MRP Value] )",
+            "displayFolder": "1 Sales",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "AOV",
+            "expression": "DIVIDE ( [GMV], [Orders] )",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Avg Selling Price",
+            "expression": "DIVIDE ( [GMV], [Units] )",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GMV Share %",
+            "expression": "DIVIDE ( [GMV], CALCULATE ( [GMV], ALLSELECTED ( dim_channel ) ) )",
+            "displayFolder": "1 Sales",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "GMV (Cr)",
+            "expression": "DIVIDE ( [GMV], 10000000 )",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Latest Date",
+            "expression": "CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+            "displayFolder": "1 Sales",
+            "formatString": "dd mmm yyyy"
+          },
+          {
+            "name": "Q-comm GMV",
+            "expression": "CALCULATE ( [GMV], dim_channel[ChannelType] = \"Quick-commerce\" )",
+            "displayFolder": "1 Sales",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Q-comm Share %",
+            "expression": "DIVIDE ( [Q-comm GMV], [GMV] )",
+            "displayFolder": "1 Sales",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "GST",
+            "expression": "SUM ( fact_sales[GST] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Returns Value",
+            "expression": "SUM ( fact_returns[ReturnValue] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "Value of returned units, net of GST."
+          },
+          {
+            "name": "Net Sales",
+            "expression": "[GMV] - [GST] - [Returns Value]",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "GMV minus GST minus returns."
+          },
+          {
+            "name": "COGS",
+            "expression": "SUM ( fact_sales[COGS] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Platform Fees",
+            "expression": "SUM ( fact_sales[Commission] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "Marketplace / quick-commerce commission, or payment gateway fee for D2C."
+          },
+          {
+            "name": "Logistics Cost",
+            "expression": "SUM ( fact_sales[Logistics] ) + SUM ( fact_returns[ReverseLogistics] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Ad Spend",
+            "expression": "SUM ( fact_ad_spend[Spend] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "CM1",
+            "expression": "[Net Sales] - [COGS]",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "Contribution margin 1: net sales minus cost of goods."
+          },
+          {
+            "name": "CM2",
+            "expression": "[CM1] - [Platform Fees] - [Logistics Cost]",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "CM1 minus platform fees and logistics."
+          },
+          {
+            "name": "CM3",
+            "expression": "[CM2] - [Ad Spend]",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "CM2 minus ad spend: profit before fixed costs."
+          },
+          {
+            "name": "CM1 %",
+            "expression": "DIVIDE ( [CM1], [Net Sales] )",
+            "displayFolder": "2 P&L",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "CM2 %",
+            "expression": "DIVIDE ( [CM2], [Net Sales] )",
+            "displayFolder": "2 P&L",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "CM3 %",
+            "expression": "DIVIDE ( [CM3], [Net Sales] )",
+            "displayFolder": "2 P&L",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "CM2 per Unit",
+            "expression": "DIVIDE ( [CM2], [Units] )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Net Sales (Cr)",
+            "expression": "DIVIDE ( [Net Sales], 10000000 )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "CM2 (Cr)",
+            "expression": "DIVIDE ( [CM2], 10000000 )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "CM3 (Cr)",
+            "expression": "DIVIDE ( [CM3], 10000000 )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Ad Spend (Cr)",
+            "expression": "DIVIDE ( [Ad Spend], 10000000 )",
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "P&L Waterfall Value",
+            "expression": [
+              "VAR _line = SELECTEDVALUE ( 'P&L Line'[Order] )",
+              "RETURN",
+              "    SWITCH (",
+              "        _line,",
+              "        1, [MRP Value],",
+              "        2, - [Discounts],",
+              "        3, - [GST],",
+              "        4, - [Returns Value],",
+              "        5, - [COGS],",
+              "        6, - [Platform Fees],",
+              "        7, - [Logistics Cost],",
+              "        8, - [Ad Spend]",
+              "    )"
+            ],
+            "displayFolder": "2 P&L",
+            "formatString": "\"₹\"#,0",
+            "description": "Signed P&L steps for the waterfall: MRP value down to CM3."
+          },
+          {
+            "name": "GMV LY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "3 Time",
+            "formatString": "\"₹\"#,0",
+            "description": "Same period last year, capped at the latest actual date a year ago."
+          },
+          {
+            "name": "GMV YoY %",
+            "expression": "DIVIDE ( [GMV] - [GMV LY], [GMV LY] )",
+            "displayFolder": "3 Time",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Net Sales LY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "3 Time",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Net Sales YoY %",
+            "expression": "DIVIDE ( [Net Sales] - [Net Sales LY], [Net Sales LY] )",
+            "displayFolder": "3 Time",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "CM2 % LY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CM2 %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "3 Time",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "CM2 % Change (pts)",
+            "expression": "IF ( NOT ISBLANK ( [CM2 % LY] ), [CM2 %] - [CM2 % LY] )",
+            "displayFolder": "3 Time",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "GMV PM",
+            "expression": "CALCULATE ( [GMV], DATEADD ( dim_date[Date], -1, MONTH ) )",
+            "displayFolder": "3 Time",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GMV MoM %",
+            "expression": "DIVIDE ( [GMV] - [GMV PM], [GMV PM] )",
+            "displayFolder": "3 Time",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "GMV FYTD",
+            "expression": "TOTALYTD ( [GMV], dim_date[Date], \"3/31\" )",
+            "displayFolder": "3 Time",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GMV MTD",
+            "expression": "TOTALMTD ( [GMV], dim_date[Date] )",
+            "displayFolder": "3 Time",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Daily Run Rate (28d)",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    DIVIDE ( CALCULATE ( [GMV], DATESINPERIOD ( dim_date[Date], _maxActual, -28, DAY ) ), 28 )"
+            ],
+            "displayFolder": "3 Time",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Target GMV",
+            "expression": "SUM ( fact_targets[TargetGMV] )",
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Target GMV to Date",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Target GMV], KEEPFILTERS ( dim_date[Date] <= _maxActual ) )"
+            ],
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GMV vs Target %",
+            "expression": "DIVIDE ( [GMV], [Target GMV to Date] )",
+            "displayFolder": "4 Targets",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Forecast GMV",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( SUM ( fact_targets[ForecastGMV] ), KEEPFILTERS ( dim_date[Date] > _maxActual ) )"
+            ],
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GMV Outlook",
+            "expression": "[GMV] + [Forecast GMV]",
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0",
+            "description": "Actuals to date plus forecast for the remaining months."
+          },
+          {
+            "name": "Outlook vs Target %",
+            "expression": "DIVIDE ( [GMV Outlook], [Target GMV] )",
+            "displayFolder": "4 Targets",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Gap to Target",
+            "expression": "[Target GMV] - [GMV Outlook]",
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "GMV Outlook (Cr)",
+            "expression": "DIVIDE ( [GMV Outlook], 10000000 )",
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Target GMV (Cr)",
+            "expression": "DIVIDE ( [Target GMV], 10000000 )",
+            "displayFolder": "4 Targets",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Availability %",
+            "expression": "DIVIDE ( SUM ( fact_qcomm_inventory[DarkStoresInStock] ), SUM ( fact_qcomm_inventory[DarkStoresListed] ) )",
+            "displayFolder": "5 Q-comm",
+            "formatString": "0.0%",
+            "description": "Share of listed dark stores where the SKU was in stock."
+          },
+          {
+            "name": "OOS %",
+            "expression": "IF ( NOT ISBLANK ( [Availability %] ), 1 - [Availability %] )",
+            "displayFolder": "5 Q-comm",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Availability Target",
+            "expression": "0.9",
+            "displayFolder": "5 Q-comm",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Est. Lost GMV (OOS)",
+            "expression": "DIVIDE ( [Q-comm GMV] * [OOS %], [Availability %] )",
+            "displayFolder": "5 Q-comm",
+            "formatString": "\"₹\"#,0",
+            "description": "GMV that would have been sold if every listed dark store had stock."
+          },
+          {
+            "name": "Stock Units (Latest)",
+            "expression": [
+              "VAR _maxWeek = CALCULATE ( MAX ( fact_qcomm_inventory[WeekStart] ), ALL ( dim_date ) )",
+              "RETURN",
+              "    CALCULATE ( SUM ( fact_qcomm_inventory[StockUnits] ), dim_date[Date] = _maxWeek )"
+            ],
+            "displayFolder": "5 Q-comm",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Q-comm Daily Units (28d)",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    DIVIDE ( CALCULATE ( [Units], dim_channel[ChannelType] = \"Quick-commerce\", DATESINPERIOD ( dim_date[Date], _maxActual, -28, DAY ) ), 28 )"
+            ],
+            "displayFolder": "5 Q-comm",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Days of Cover",
+            "expression": "DIVIDE ( [Stock Units (Latest)], [Q-comm Daily Units (28d)] )",
+            "displayFolder": "5 Q-comm",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Attributed Sales",
+            "expression": "SUM ( fact_ad_spend[AttributedSales] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "ROAS",
+            "expression": "DIVIDE ( [Attributed Sales], [Ad Spend] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "0.0\"x\"",
+            "description": "Attributed sales per rupee of ad spend."
+          },
+          {
+            "name": "ACoS",
+            "expression": "DIVIDE ( [Ad Spend], [Attributed Sales] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "TACoS",
+            "expression": "DIVIDE ( [Ad Spend], [GMV] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "0.0%",
+            "description": "Total advertising cost of sale: ad spend / all GMV."
+          },
+          {
+            "name": "Impressions",
+            "expression": "SUM ( fact_ad_spend[Impressions] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Clicks",
+            "expression": "SUM ( fact_ad_spend[Clicks] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "#,0"
+          },
+          {
+            "name": "CTR",
+            "expression": "DIVIDE ( [Clicks], [Impressions] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "CPC",
+            "expression": "DIVIDE ( [Ad Spend], [Clicks] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "\"₹\"#,0.0"
+          },
+          {
+            "name": "Paid Share %",
+            "expression": "DIVIDE ( [Attributed Sales], [GMV] )",
+            "displayFolder": "6 Marketing",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Organic GMV",
+            "expression": "[GMV] - [Attributed Sales]",
+            "displayFolder": "6 Marketing",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "D2C Customers",
+            "expression": "DISTINCTCOUNT ( fact_d2c_orders[CustomerID] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "#,0"
+          },
+          {
+            "name": "New Customers",
+            "expression": "CALCULATE ( DISTINCTCOUNT ( fact_d2c_orders[CustomerID] ), fact_d2c_orders[IsFirstOrder] = 1 )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Returning Customers",
+            "expression": "[D2C Customers] - [New Customers]",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Repeat Customer %",
+            "expression": "DIVIDE ( [Returning Customers], [D2C Customers] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "D2C Orders",
+            "expression": "DISTINCTCOUNT ( fact_d2c_orders[OrderID] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "#,0"
+          },
+          {
+            "name": "D2C GMV",
+            "expression": "SUM ( fact_d2c_orders[GMV] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "D2C AOV",
+            "expression": "DIVIDE ( [D2C GMV], [D2C Orders] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "Orders per Customer",
+            "expression": "DIVIDE ( [D2C Orders], [D2C Customers] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "0.00"
+          },
+          {
+            "name": "CAC",
+            "expression": "DIVIDE ( CALCULATE ( [Ad Spend], dim_channel[ChannelKey] = \"D2C\" ), [New Customers] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "\"₹\"#,0",
+            "description": "Brand website ad spend per new customer."
+          },
+          {
+            "name": "Avg Customer LTV (GMV)",
+            "expression": "AVERAGE ( dim_customer[LifetimeGMV] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "LTV to CAC",
+            "expression": "DIVIDE ( [Avg Customer LTV (GMV)] * CALCULATE ( [CM2 %], dim_channel[ChannelKey] = \"D2C\" ), [CAC] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "0.0\"x\"",
+            "description": "Lifetime contribution (LTV x D2C CM2 %) per rupee of acquisition cost."
+          },
+          {
+            "name": "Customers (RFM)",
+            "expression": "COUNTROWS ( dim_customer )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cohort Size",
+            "expression": "COUNTROWS ( dim_customer )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Cohort Retention %",
+            "expression": "DIVIDE ( [D2C Customers], [Cohort Size] )",
+            "displayFolder": "7 D2C Customers",
+            "formatString": "0.0%",
+            "description": "Use with dim_customer[CohortMonth] on rows and fact_d2c_orders[MonthsSinceFirst] on columns."
+          },
+          {
+            "name": "Returned Units",
+            "expression": "SUM ( fact_returns[ReturnedUnits] )",
+            "displayFolder": "8 Returns & Ratings",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Return Rate %",
+            "expression": "DIVIDE ( [Returned Units], [Units] )",
+            "displayFolder": "8 Returns & Ratings",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Avg Rating",
+            "expression": "DIVIDE ( SUM ( fact_ratings[RatingPoints] ), SUM ( fact_ratings[RatingCount] ) )",
+            "displayFolder": "8 Returns & Ratings",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Ratings Count",
+            "expression": "SUM ( fact_ratings[RatingCount] )",
+            "displayFolder": "8 Returns & Ratings",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Low Rating %",
+            "expression": "DIVIDE ( SUM ( fact_ratings[LowRatings] ), SUM ( fact_ratings[RatingCount] ) )",
+            "displayFolder": "8 Returns & Ratings",
+            "formatString": "0.0%",
+            "description": "Share of 1 and 2 star ratings."
+          },
+          {
+            "name": "Product Rank",
+            "expression": "IF ( NOT ISBLANK ( [Net Sales] ), RANKX ( ALLSELECTED ( dim_product[Product] ), [Net Sales] ) )",
+            "displayFolder": "9 Products",
+            "formatString": "0"
+          },
+          {
+            "name": "Cumulative Net Sales %",
+            "expression": [
+              "VAR _cur = [Net Sales]",
+              "VAR _tbl = ADDCOLUMNS ( ALLSELECTED ( dim_product[Product] ), \"@ns\", [Net Sales] )",
+              "VAR _run = SUMX ( FILTER ( _tbl, [@ns] >= _cur ), [@ns] )",
+              "RETURN",
+              "    IF ( NOT ISBLANK ( _cur ), DIVIDE ( _run, SUMX ( _tbl, [@ns] ) ) )"
+            ],
+            "displayFolder": "9 Products",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "ABC Class",
+            "expression": [
+              "VAR _c = [Cumulative Net Sales %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _c ), BLANK (), IF ( _c <= 0.7, \"A\", IF ( _c <= 0.9, \"B\", \"C\" ) ) )"
+            ],
+            "displayFolder": "9 Products",
+            "description": "A = SKUs making the first 70% of net sales, B = next 20%, C = last 10%."
+          },
+          {
+            "name": "Price Index vs MRP",
+            "expression": "DIVIDE ( [Avg Selling Price], DIVIDE ( [MRP Value], [Units] ) )",
+            "displayFolder": "10 Pricing",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Units per Day",
+            "expression": "DIVIDE ( [Units], DISTINCTCOUNT ( fact_sales[Date] ) )",
+            "displayFolder": "10 Pricing",
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Extra Discount Value",
+            "expression": "SELECTEDVALUE ( 'Extra Discount'[Extra Discount], 0 )",
+            "displayFolder": "10 Pricing",
+            "formatString": "0%"
+          },
+          {
+            "name": "Simulated CM2",
+            "expression": [
+              "VAR _d = [Extra Discount Value]",
+              "VAR _k = 1 + 2.2 * _d",
+              "VAR _simGMV = [GMV] * ( 1 - _d ) * _k",
+              "VAR _simNet = DIVIDE ( [Net Sales], [GMV] ) * _simGMV",
+              "VAR _simFees = DIVIDE ( [Platform Fees], [GMV] ) * _simGMV",
+              "RETURN",
+              "    _simNet - [COGS] * _k - _simFees - [Logistics Cost] * _k"
+            ],
+            "displayFolder": "10 Pricing",
+            "formatString": "\"₹\"#,0",
+            "description": "CM2 if an extra discount is given, assuming 2.2% more units per 1% discount."
+          },
+          {
+            "name": "CM2 Impact of Discount",
+            "expression": "[Simulated CM2] - [CM2]",
+            "displayFolder": "10 Pricing",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "PO Qty Ordered",
+            "expression": "SUM ( fact_purchase_orders[QtyOrdered] )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "#,0"
+          },
+          {
+            "name": "PO Qty Received",
+            "expression": "SUM ( fact_purchase_orders[QtyReceived] )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Fill Rate %",
+            "expression": [
+              "VAR _rec = FILTER ( fact_purchase_orders, fact_purchase_orders[Status] = \"Received\" )",
+              "RETURN",
+              "    DIVIDE ( SUMX ( _rec, fact_purchase_orders[QtyReceived] ), SUMX ( _rec, fact_purchase_orders[QtyOrdered] ) )"
+            ],
+            "displayFolder": "11 Supply Chain",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "On-time Delivery %",
+            "expression": [
+              "VAR _rec = FILTER ( fact_purchase_orders, fact_purchase_orders[Status] = \"Received\" )",
+              "RETURN",
+              "    DIVIDE ( COUNTROWS ( FILTER ( _rec, fact_purchase_orders[ReceivedDate] <= fact_purchase_orders[ExpectedDate] ) ), COUNTROWS ( _rec ) )"
+            ],
+            "displayFolder": "11 Supply Chain",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Avg Delay Days",
+            "expression": "AVERAGEX ( FILTER ( fact_purchase_orders, fact_purchase_orders[Status] = \"Received\" ), MAX ( 0, INT ( fact_purchase_orders[ReceivedDate] - fact_purchase_orders[ExpectedDate] ) ) )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Open POs",
+            "expression": "CALCULATE ( COUNTROWS ( fact_purchase_orders ), fact_purchase_orders[Status] = \"Open\" )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Open PO Qty",
+            "expression": "CALCULATE ( [PO Qty Ordered], fact_purchase_orders[Status] = \"Open\" )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "#,0"
+          },
+          {
+            "name": "PO Value",
+            "expression": "SUMX ( fact_purchase_orders, fact_purchase_orders[QtyOrdered] * fact_purchase_orders[UnitCost] )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "\"₹\"#,0"
+          },
+          {
+            "name": "PO Count",
+            "expression": "COUNTROWS ( fact_purchase_orders )",
+            "displayFolder": "11 Supply Chain",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Title Period",
+            "expression": [
+              "\"Data to \" & FORMAT ( [Latest Date], \"d mmm yyyy\" ) & \"  |  \" &",
+              "    IF ( ISFILTERED ( dim_date[FY] ), CONCATENATEX ( VALUES ( dim_date[FY] ), dim_date[FY], \", \" ), \"All periods\" ) & \"  |  \" &",
+              "    IF ( ISFILTERED ( dim_channel[Channel] ), CONCATENATEX ( VALUES ( dim_channel[Channel] ), dim_channel[Channel], \", \" ), \"All channels\" )"
+            ],
+            "displayFolder": "12 Titles"
+          },
+          {
+            "name": "Headline GMV",
+            "expression": "\"GMV ₹\" & FORMAT ( [GMV] / 10000000, \"#,0.0\" ) & \" Cr, \" & FORMAT ( [GMV YoY %], \"+0.0%;-0.0%\" ) & \" vs last year; quick-commerce is \" & FORMAT ( [Q-comm Share %], \"0%\" ) & \" of GMV\"",
+            "displayFolder": "12 Titles"
+          },
+          {
+            "name": "Headline Profit",
+            "expression": "\"CM3 ₹\" & FORMAT ( [CM3] / 10000000, \"#,0.0\" ) & \" Cr (\" & FORMAT ( [CM3 %], \"0.0%\" ) & \" of net sales). Of every ₹100 at MRP, ₹\" & FORMAT ( DIVIDE ( [CM3], [MRP Value] ) * 100, \"0\" ) & \" is left after all variable costs\"",
+            "displayFolder": "12 Titles"
+          },
+          {
+            "name": "COGS (Cr)",
+            "expression": "DIVIDE ( [COGS], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Platform Fees (Cr)",
+            "expression": "DIVIDE ( [Platform Fees], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Logistics Cost (Cr)",
+            "expression": "DIVIDE ( [Logistics Cost], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "CM1 (Cr)",
+            "expression": "DIVIDE ( [CM1], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Returns Value (Cr)",
+            "expression": "DIVIDE ( [Returns Value], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Attributed Sales (Cr)",
+            "expression": "DIVIDE ( [Attributed Sales], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Target GMV to Date (Cr)",
+            "expression": "DIVIDE ( [Target GMV to Date], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Gap to Target (Cr)",
+            "expression": "DIVIDE ( [Gap to Target], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Est. Lost GMV (OOS) (Cr)",
+            "expression": "DIVIDE ( [Est. Lost GMV (OOS)], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "D2C GMV (Cr)",
+            "expression": "DIVIDE ( [D2C GMV], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "PO Value (Cr)",
+            "expression": "DIVIDE ( [PO Value], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Q-comm GMV (Cr)",
+            "expression": "DIVIDE ( [Q-comm GMV], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "Simulated CM2 (Cr)",
+            "expression": "DIVIDE ( [Simulated CM2], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "CM2 Impact of Discount (Cr)",
+            "expression": "DIVIDE ( [CM2 Impact of Discount], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "P&L Waterfall (Cr)",
+            "expression": "DIVIDE ( [P&L Waterfall Value], 10000000 )",
+            "displayFolder": "13 Crore",
+            "formatString": "\"₹\"#,0.0\" Cr\""
+          },
+          {
+            "name": "GMV PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [GMV], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "GMV vs LY",
+            "expression": [
+              "VAR _cur = [GMV]",
+              "VAR _py = [GMV PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "GMV vs LY Color",
+            "expression": [
+              "VAR _cur = [GMV]",
+              "VAR _py = [GMV PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Net Sales PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Net Sales], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Net Sales vs LY",
+            "expression": [
+              "VAR _cur = [Net Sales]",
+              "VAR _py = [Net Sales PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Net Sales vs LY Color",
+            "expression": [
+              "VAR _cur = [Net Sales]",
+              "VAR _py = [Net Sales PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CM2], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 vs LY",
+            "expression": [
+              "VAR _cur = [CM2]",
+              "VAR _py = [CM2 PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 vs LY Color",
+            "expression": [
+              "VAR _cur = [CM2]",
+              "VAR _py = [CM2 PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM3 PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CM3], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM3 vs LY",
+            "expression": [
+              "VAR _cur = [CM3]",
+              "VAR _py = [CM3 PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM3 vs LY Color",
+            "expression": [
+              "VAR _cur = [CM3]",
+              "VAR _py = [CM3 PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CM2 %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 % vs LY",
+            "expression": [
+              "VAR _cur = [CM2 %]",
+              "VAR _py = [CM2 % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 % vs LY Color",
+            "expression": [
+              "VAR _cur = [CM2 %]",
+              "VAR _py = [CM2 % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Q-comm Share % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Q-comm Share %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Q-comm Share % vs LY",
+            "expression": [
+              "VAR _cur = [Q-comm Share %]",
+              "VAR _py = [Q-comm Share % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Q-comm Share % vs LY Color",
+            "expression": [
+              "VAR _cur = [Q-comm Share %]",
+              "VAR _py = [Q-comm Share % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "TACoS PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [TACoS], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "TACoS vs LY",
+            "expression": [
+              "VAR _cur = [TACoS]",
+              "VAR _py = [TACoS PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "TACoS vs LY Color",
+            "expression": [
+              "VAR _cur = [TACoS]",
+              "VAR _py = [TACoS PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Units PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Units], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Units vs LY",
+            "expression": [
+              "VAR _cur = [Units]",
+              "VAR _py = [Units PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Units vs LY Color",
+            "expression": [
+              "VAR _cur = [Units]",
+              "VAR _py = [Units PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Selling Price PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Avg Selling Price], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Selling Price vs LY",
+            "expression": [
+              "VAR _cur = [Avg Selling Price]",
+              "VAR _py = [Avg Selling Price PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Selling Price vs LY Color",
+            "expression": [
+              "VAR _cur = [Avg Selling Price]",
+              "VAR _py = [Avg Selling Price PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Discount % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Discount %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Discount % vs LY",
+            "expression": [
+              "VAR _cur = [Discount %]",
+              "VAR _py = [Discount % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Discount % vs LY Color",
+            "expression": [
+              "VAR _cur = [Discount %]",
+              "VAR _py = [Discount % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Availability % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Availability %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Availability % vs LY",
+            "expression": [
+              "VAR _cur = [Availability %]",
+              "VAR _py = [Availability % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Availability % vs LY Color",
+            "expression": [
+              "VAR _cur = [Availability %]",
+              "VAR _py = [Availability % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "OOS % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [OOS %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "OOS % vs LY",
+            "expression": [
+              "VAR _cur = [OOS %]",
+              "VAR _py = [OOS % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "OOS % vs LY Color",
+            "expression": [
+              "VAR _cur = [OOS %]",
+              "VAR _py = [OOS % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Est. Lost GMV (OOS) PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Est. Lost GMV (OOS)], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Est. Lost GMV (OOS) vs LY",
+            "expression": [
+              "VAR _cur = [Est. Lost GMV (OOS)]",
+              "VAR _py = [Est. Lost GMV (OOS) PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Est. Lost GMV (OOS) vs LY Color",
+            "expression": [
+              "VAR _cur = [Est. Lost GMV (OOS)]",
+              "VAR _py = [Est. Lost GMV (OOS) PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Days of Cover PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Days of Cover], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Days of Cover vs LY",
+            "expression": [
+              "VAR _cur = [Days of Cover]",
+              "VAR _py = [Days of Cover PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Days of Cover vs LY Color",
+            "expression": [
+              "VAR _cur = [Days of Cover]",
+              "VAR _py = [Days of Cover PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", \"#9AA8BD\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Q-comm GMV PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Q-comm GMV], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Q-comm GMV vs LY",
+            "expression": [
+              "VAR _cur = [Q-comm GMV]",
+              "VAR _py = [Q-comm GMV PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Q-comm GMV vs LY Color",
+            "expression": [
+              "VAR _cur = [Q-comm GMV]",
+              "VAR _py = [Q-comm GMV PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Ad Spend PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Ad Spend], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Ad Spend vs LY",
+            "expression": [
+              "VAR _cur = [Ad Spend]",
+              "VAR _py = [Ad Spend PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Ad Spend vs LY Color",
+            "expression": [
+              "VAR _cur = [Ad Spend]",
+              "VAR _py = [Ad Spend PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", \"#9AA8BD\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "ROAS PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [ROAS], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY",
+            "formatString": "0.00x"
+          },
+          {
+            "name": "ROAS vs LY",
+            "expression": [
+              "VAR _cur = [ROAS]",
+              "VAR _py = [ROAS PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.00x\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "ROAS vs LY Color",
+            "expression": [
+              "VAR _cur = [ROAS]",
+              "VAR _py = [ROAS PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CTR PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CTR], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CTR vs LY",
+            "expression": [
+              "VAR _cur = [CTR]",
+              "VAR _py = [CTR PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CTR vs LY Color",
+            "expression": [
+              "VAR _cur = [CTR]",
+              "VAR _py = [CTR PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CPC PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CPC], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CPC vs LY",
+            "expression": [
+              "VAR _cur = [CPC]",
+              "VAR _py = [CPC PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CPC vs LY Color",
+            "expression": [
+              "VAR _cur = [CPC]",
+              "VAR _py = [CPC PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Paid Share % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Paid Share %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Paid Share % vs LY",
+            "expression": [
+              "VAR _cur = [Paid Share %]",
+              "VAR _py = [Paid Share % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Paid Share % vs LY Color",
+            "expression": [
+              "VAR _cur = [Paid Share %]",
+              "VAR _py = [Paid Share % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", \"#9AA8BD\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "D2C Customers PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [D2C Customers], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "D2C Customers vs LY",
+            "expression": [
+              "VAR _cur = [D2C Customers]",
+              "VAR _py = [D2C Customers PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "D2C Customers vs LY Color",
+            "expression": [
+              "VAR _cur = [D2C Customers]",
+              "VAR _py = [D2C Customers PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "New Customers PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [New Customers], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "New Customers vs LY",
+            "expression": [
+              "VAR _cur = [New Customers]",
+              "VAR _py = [New Customers PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "New Customers vs LY Color",
+            "expression": [
+              "VAR _cur = [New Customers]",
+              "VAR _py = [New Customers PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Repeat Customer % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Repeat Customer %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Repeat Customer % vs LY",
+            "expression": [
+              "VAR _cur = [Repeat Customer %]",
+              "VAR _py = [Repeat Customer % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Repeat Customer % vs LY Color",
+            "expression": [
+              "VAR _cur = [Repeat Customer %]",
+              "VAR _py = [Repeat Customer % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "D2C AOV PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [D2C AOV], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "D2C AOV vs LY",
+            "expression": [
+              "VAR _cur = [D2C AOV]",
+              "VAR _py = [D2C AOV PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "D2C AOV vs LY Color",
+            "expression": [
+              "VAR _cur = [D2C AOV]",
+              "VAR _py = [D2C AOV PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CAC PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [CAC], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CAC vs LY",
+            "expression": [
+              "VAR _cur = [CAC]",
+              "VAR _py = [CAC PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CAC vs LY Color",
+            "expression": [
+              "VAR _cur = [CAC]",
+              "VAR _py = [CAC PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Return Rate % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Return Rate %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Return Rate % vs LY",
+            "expression": [
+              "VAR _cur = [Return Rate %]",
+              "VAR _py = [Return Rate % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Return Rate % vs LY Color",
+            "expression": [
+              "VAR _cur = [Return Rate %]",
+              "VAR _py = [Return Rate % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Returned Units PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Returned Units], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Returned Units vs LY",
+            "expression": [
+              "VAR _cur = [Returned Units]",
+              "VAR _py = [Returned Units PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Returned Units vs LY Color",
+            "expression": [
+              "VAR _cur = [Returned Units]",
+              "VAR _py = [Returned Units PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Returns Value PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Returns Value], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Returns Value vs LY",
+            "expression": [
+              "VAR _cur = [Returns Value]",
+              "VAR _py = [Returns Value PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Returns Value vs LY Color",
+            "expression": [
+              "VAR _cur = [Returns Value]",
+              "VAR _py = [Returns Value PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Rating PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Avg Rating], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Avg Rating vs LY",
+            "expression": [
+              "VAR _cur = [Avg Rating]",
+              "VAR _py = [Avg Rating PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.00\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Rating vs LY Color",
+            "expression": [
+              "VAR _cur = [Avg Rating]",
+              "VAR _py = [Avg Rating PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Low Rating % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Low Rating %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Low Rating % vs LY",
+            "expression": [
+              "VAR _cur = [Low Rating %]",
+              "VAR _py = [Low Rating % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Low Rating % vs LY Color",
+            "expression": [
+              "VAR _cur = [Low Rating %]",
+              "VAR _py = [Low Rating % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Price Index vs MRP PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Price Index vs MRP], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Price Index vs MRP vs LY",
+            "expression": [
+              "VAR _cur = [Price Index vs MRP]",
+              "VAR _py = [Price Index vs MRP PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Price Index vs MRP vs LY Color",
+            "expression": [
+              "VAR _cur = [Price Index vs MRP]",
+              "VAR _py = [Price Index vs MRP PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Fill Rate % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Fill Rate %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Fill Rate % vs LY",
+            "expression": [
+              "VAR _cur = [Fill Rate %]",
+              "VAR _py = [Fill Rate % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Fill Rate % vs LY Color",
+            "expression": [
+              "VAR _cur = [Fill Rate %]",
+              "VAR _py = [Fill Rate % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "On-time Delivery % PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [On-time Delivery %], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "On-time Delivery % vs LY",
+            "expression": [
+              "VAR _cur = [On-time Delivery %]",
+              "VAR _py = [On-time Delivery % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ) * 100, \"0.0\" ) & \" pts vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "On-time Delivery % vs LY Color",
+            "expression": [
+              "VAR _cur = [On-time Delivery %]",
+              "VAR _py = [On-time Delivery % PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * 1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Delay Days PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [Avg Delay Days], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Avg Delay Days vs LY",
+            "expression": [
+              "VAR _cur = [Avg Delay Days]",
+              "VAR _py = [Avg Delay Days PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Avg Delay Days vs LY Color",
+            "expression": [
+              "VAR _cur = [Avg Delay Days]",
+              "VAR _py = [Avg Delay Days PY]",
+              "VAR _d = _cur - _py",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", IF ( _d * -1 >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "PO Value PY",
+            "expression": [
+              "VAR _maxActual = CALCULATE ( MAX ( fact_sales[Date] ), ALL ( fact_sales ) )",
+              "RETURN",
+              "    CALCULATE ( [PO Value], SAMEPERIODLASTYEAR ( dim_date[Date] ), dim_date[Date] <= EDATE ( _maxActual, -12 ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "PO Value vs LY",
+            "expression": [
+              "VAR _cur = [PO Value]",
+              "VAR _py = [PO Value PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"No prior year\", IF ( _d >= 0, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _d ), \"0.0%\" ) & \" vs LY\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "PO Value vs LY Color",
+            "expression": [
+              "VAR _cur = [PO Value]",
+              "VAR _py = [PO Value PY]",
+              "VAR _d = DIVIDE ( _cur - _py, _py )",
+              "RETURN",
+              "    IF ( ISBLANK ( _cur ) || ISBLANK ( _py ), \"#9AA8BD\", \"#9AA8BD\" )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "GMV vs Target Label",
+            "expression": [
+              "VAR _r = [GMV vs Target %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _r ), \"\", IF ( _r >= 1, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _r - 1 ), \"0.0%\" ) & IF ( _r >= 1, \" above target\", \" below target\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "GMV vs Target Color",
+            "expression": [
+              "VAR _r = [GMV vs Target %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _r ), \"#9AA8BD\", IF ( _r >= 1, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Outlook vs Target Label",
+            "expression": [
+              "VAR _r = [Outlook vs Target %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _r ), \"\", IF ( _r >= 1, \"▲ \", \"▼ \" ) & FORMAT ( ABS ( _r - 1 ), \"0.0%\" ) & IF ( _r >= 1, \" above target\", \" below target\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Outlook vs Target Color",
+            "expression": [
+              "VAR _r = [Outlook vs Target %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _r ), \"#9AA8BD\", IF ( _r >= 1, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "CM2 Impact Color",
+            "expression": "IF ( [CM2 Impact of Discount] >= 0, \"#3DD68C\", \"#FF6B6B\" )",
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Simulated CM2 Label",
+            "expression": "\"With \" & FORMAT ( [Extra Discount Value], \"0%\" ) & \" extra discount\"",
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Run Rate Label",
+            "expression": "\"Average GMV per day, last 28 days\"",
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Open PO Label",
+            "expression": "\"Awaiting delivery\"",
+            "displayFolder": "14 KPI vs LY"
+          },
+          {
+            "name": "Availability Cell Color",
+            "expression": [
+              "VAR _v = [Availability %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v < 0.88, \"#5C2430\", IF ( _v < 0.92, \"#5A4A1F\", \"#1E4D3A\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "Return Rate Cell Color",
+            "expression": [
+              "VAR _v = [Return Rate %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0.05, \"#5C2430\", IF ( _v >= 0.02, \"#5A4A1F\", \"#1E4D3A\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "Retention Cell Color",
+            "expression": [
+              "VAR _v = [Cohort Retention %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0.3, \"#2F6FB8\", IF ( _v >= 0.2, \"#28599A\", IF ( _v >= 0.1, \"#21446F\", \"#1C3352\" ) ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "CM3 % Font Color",
+            "expression": [
+              "VAR _v = [CM3 %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v < 0, \"#FF6B6B\", IF ( _v < 0.05, \"#FFB547\", \"#3DD68C\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "CM2 % Font Color",
+            "expression": [
+              "VAR _v = [CM2 %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v < 0.1, \"#FF6B6B\", IF ( _v < 0.18, \"#FFB547\", \"#3DD68C\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "YoY Font Color",
+            "expression": [
+              "VAR _v = [GMV YoY %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0, \"#3DD68C\", \"#FF6B6B\" ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "Return Rate Font Color",
+            "expression": [
+              "VAR _v = [Return Rate %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0.05, \"#FF6B6B\", IF ( _v >= 0.02, \"#FFB547\", \"#3DD68C\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "Target Font Color",
+            "expression": [
+              "VAR _v = [Outlook vs Target %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 1, \"#3DD68C\", IF ( _v >= 0.95, \"#FFB547\", \"#FF6B6B\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          },
+          {
+            "name": "Supplier Font Color",
+            "expression": [
+              "VAR _v = [On-time Delivery %]",
+              "RETURN",
+              "    IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0.85, \"#3DD68C\", IF ( _v >= 0.7, \"#FFB547\", \"#FF6B6B\" ) ) )"
+            ],
+            "displayFolder": "15 Formatting"
+          }
+        ]
+      },
+      {
+        "name": "P&L Line",
+        "description": "Steps of the MRP-to-CM3 waterfall. Use with [P&L Waterfall Value].",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Line",
+            "dataType": "string",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Line]",
+            "sortByColumn": "Order"
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Order",
+            "dataType": "int64",
+            "isNameInferred": true,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Order]",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "P&L Line",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "DATATABLE ( \"Line\", STRING, \"Order\", INTEGER, { { \"MRP Value\", 1 }, { \"Discounts\", 2 }, { \"GST\", 3 }, { \"Returns\", 4 }, { \"COGS\", 5 }, { \"Platform Fees\", 6 }, { \"Logistics\", 7 }, { \"Ad Spend\", 8 } } )"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Extra Discount",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Extra Discount",
+            "dataType": "double",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Value]",
+            "formatString": "0%",
+            "summarizeBy": "none",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 0
+                }
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Extra Discount",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": "GENERATESERIES ( 0, 0.25, 0.01 )"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Metric Selector",
+        "description": "Field parameter: switch the trend chart between metrics.",
+        "columns": [
+          {
+            "type": "calculatedTableColumn",
+            "name": "Metric",
+            "dataType": "string",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "sourceColumn": "[Value1]",
+            "sortByColumn": "Metric Order",
+            "relatedColumnDetails": {
+              "groupByColumns": [
+                {
+                  "groupingColumn": "Metric Fields"
+                }
+              ]
+            }
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Metric Fields",
+            "dataType": "string",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Value2]",
+            "extendedProperties": [
+              {
+                "type": "json",
+                "name": "ParameterMetadata",
+                "value": {
+                  "version": 3,
+                  "kind": 2
+                }
+              }
+            ]
+          },
+          {
+            "type": "calculatedTableColumn",
+            "name": "Metric Order",
+            "dataType": "int64",
+            "isNameInferred": false,
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "sourceColumn": "[Value3]",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Metric Selector",
+            "mode": "import",
+            "source": {
+              "type": "calculated",
+              "expression": [
+                "{",
+                "    ( \"GMV\", NAMEOF ( '_Measures'[GMV] ), 0 ),",
+                "    ( \"Net Sales\", NAMEOF ( '_Measures'[Net Sales] ), 1 ),",
+                "    ( \"CM2\", NAMEOF ( '_Measures'[CM2] ), 2 ),",
+                "    ( \"CM3\", NAMEOF ( '_Measures'[CM3] ), 3 ),",
+                "    ( \"Units\", NAMEOF ( '_Measures'[Units] ), 4 ),",
+                "    ( \"Ad Spend\", NAMEOF ( '_Measures'[Ad Spend] ), 5 )",
+                "}"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Time Intelligence",
+        "description": "Calculation group: apply MTD, FYTD, last year or YoY % to any measure.",
+        "calculationGroup": {
+          "calculationItems": [
+            {
+              "name": "Current",
+              "expression": "SELECTEDMEASURE ()",
+              "ordinal": 0
+            },
+            {
+              "name": "MTD",
+              "expression": "CALCULATE ( SELECTEDMEASURE (), DATESMTD ( dim_date[Date] ) )",
+              "ordinal": 1
+            },
+            {
+              "name": "FYTD",
+              "expression": "CALCULATE ( SELECTEDMEASURE (), DATESYTD ( dim_date[Date], \"3/31\" ) )",
+              "ordinal": 2
+            },
+            {
+              "name": "Last Year",
+              "expression": "CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dim_date[Date] ) )",
+              "ordinal": 3
+            },
+            {
+              "name": "YoY %",
+              "expression": [
+                "VAR _cur = SELECTEDMEASURE ()",
+                "VAR _ly = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dim_date[Date] ) )",
+                "RETURN",
+                "    DIVIDE ( _cur - _ly, _ly )"
+              ],
+              "ordinal": 4,
+              "formatStringDefinition": {
+                "expression": "\"+0.0%;-0.0%;0.0%\""
+              }
+            }
+          ]
+        },
+        "columns": [
+          {
+            "name": "Period",
+            "dataType": "string",
+            "sourceColumn": "Name",
+            "sortByColumn": "Ordinal",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ordinal",
+            "dataType": "int64",
+            "sourceColumn": "Ordinal",
+            "isHidden": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Time Intelligence",
+            "mode": "import",
+            "source": {
+              "type": "calculationGroup"
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_01_fact_sales_Date",
+        "fromTable": "fact_sales",
+        "fromColumn": "Date",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_02_fact_sales_ChannelKey",
+        "fromTable": "fact_sales",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_03_fact_sales_City",
+        "fromTable": "fact_sales",
+        "fromColumn": "City",
+        "toTable": "dim_city",
+        "toColumn": "City"
+      },
+      {
+        "name": "rel_04_fact_sales_SKU",
+        "fromTable": "fact_sales",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_05_fact_d2c_orders_OrderDate",
+        "fromTable": "fact_d2c_orders",
+        "fromColumn": "OrderDate",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_06_fact_d2c_orders_ChannelKey",
+        "fromTable": "fact_d2c_orders",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_07_fact_d2c_orders_City",
+        "fromTable": "fact_d2c_orders",
+        "fromColumn": "City",
+        "toTable": "dim_city",
+        "toColumn": "City"
+      },
+      {
+        "name": "rel_08_fact_d2c_orders_SKU",
+        "fromTable": "fact_d2c_orders",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_09_fact_d2c_orders_CustomerID",
+        "fromTable": "fact_d2c_orders",
+        "fromColumn": "CustomerID",
+        "toTable": "dim_customer",
+        "toColumn": "CustomerID"
+      },
+      {
+        "name": "rel_10_fact_ad_spend_WeekStart",
+        "fromTable": "fact_ad_spend",
+        "fromColumn": "WeekStart",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_11_fact_ad_spend_ChannelKey",
+        "fromTable": "fact_ad_spend",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_12_fact_ad_spend_SKU",
+        "fromTable": "fact_ad_spend",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_13_fact_qcomm_inventory_WeekStart",
+        "fromTable": "fact_qcomm_inventory",
+        "fromColumn": "WeekStart",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_14_fact_qcomm_inventory_ChannelKey",
+        "fromTable": "fact_qcomm_inventory",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_15_fact_qcomm_inventory_City",
+        "fromTable": "fact_qcomm_inventory",
+        "fromColumn": "City",
+        "toTable": "dim_city",
+        "toColumn": "City"
+      },
+      {
+        "name": "rel_16_fact_qcomm_inventory_SKU",
+        "fromTable": "fact_qcomm_inventory",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_17_fact_returns_WeekStart",
+        "fromTable": "fact_returns",
+        "fromColumn": "WeekStart",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_18_fact_returns_ChannelKey",
+        "fromTable": "fact_returns",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_19_fact_returns_City",
+        "fromTable": "fact_returns",
+        "fromColumn": "City",
+        "toTable": "dim_city",
+        "toColumn": "City"
+      },
+      {
+        "name": "rel_20_fact_returns_SKU",
+        "fromTable": "fact_returns",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_21_fact_ratings_WeekStart",
+        "fromTable": "fact_ratings",
+        "fromColumn": "WeekStart",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_22_fact_ratings_ChannelKey",
+        "fromTable": "fact_ratings",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_23_fact_ratings_SKU",
+        "fromTable": "fact_ratings",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_24_fact_targets_MonthStart",
+        "fromTable": "fact_targets",
+        "fromColumn": "MonthStart",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_25_fact_targets_ChannelKey",
+        "fromTable": "fact_targets",
+        "fromColumn": "ChannelKey",
+        "toTable": "dim_channel",
+        "toColumn": "ChannelKey"
+      },
+      {
+        "name": "rel_26_fact_purchase_orders_OrderDate",
+        "fromTable": "fact_purchase_orders",
+        "fromColumn": "OrderDate",
+        "toTable": "dim_date",
+        "toColumn": "Date"
+      },
+      {
+        "name": "rel_27_fact_purchase_orders_SKU",
+        "fromTable": "fact_purchase_orders",
+        "fromColumn": "SKU",
+        "toTable": "dim_product",
+        "toColumn": "SKU"
+      },
+      {
+        "name": "rel_28_fact_purchase_orders_WarehouseCity",
+        "fromTable": "fact_purchase_orders",
+        "fromColumn": "WarehouseCity",
+        "toTable": "dim_city",
+        "toColumn": "City"
+      },
+      {
+        "name": "rel_29_fact_purchase_orders_ExpectedDate",
+        "fromTable": "fact_purchase_orders",
+        "fromColumn": "ExpectedDate",
+        "toTable": "dim_date",
+        "toColumn": "Date",
+        "isActive": false
+      }
+    ],
+    "roles": [
+      {
+        "name": "Channel Manager",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_channel",
+            "filterExpression": "dim_channel[ManagerEmail] = USERPRINCIPALNAME ()"
+          }
+        ]
+      },
+      {
+        "name": "Marketplace Team",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_channel",
+            "filterExpression": "dim_channel[ChannelType] = \"Marketplace\""
+          }
+        ]
+      },
+      {
+        "name": "Quick-commerce Team",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_channel",
+            "filterExpression": "dim_channel[ChannelType] = \"Quick-commerce\""
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "description": "Folder that holds the CSV files. Must end with a backslash.",
+        "expression": "\"C:\\Users\\AniketPatil\\Downloads\\Ecom-Qcomm-PnL-Analytics-GitHub\\data\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"dim_date\", \"dim_product\", \"dim_channel\", \"dim_city\", \"dim_customer\", \"fact_sales\", \"fact_d2c_orders\", \"fact_ad_spend\", \"fact_qcomm_inventory\", \"fact_returns\", \"fact_ratings\", \"fact_targets\", \"fact_purchase_orders\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ]
+  }
+}
